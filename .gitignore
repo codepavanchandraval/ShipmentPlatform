@@ -1,0 +1,23 @@
+# Maven build outputs (applies to root and all child modules)
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Logs & Environment secrets
+*.log
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
