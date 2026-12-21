@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: rating-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotance: true
+
+    consumer:
+      group-id: shipment-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
+
+
+city:
+  distance:
+    routes:
+      JAIPUR-DELHI: 280
+      JAIPUR-HYDERABAD: 1200
+      JAIPUR-UJJAIN: 600
+      JAIPUR-GURGAON: 260
+      DELHI-HYDERABAD: 1500
+      DELHI-UJJAIN: 780
+      DELHI-GURGAON: 35
+      HYDERABAD-UJJAIN: 600
+      HYDERABAD-GURGAON: 1500
+      UJJAIN-GURGAON: 750
