@@ -20,7 +20,7 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <sprint-boot-version>4.2.0</sprint-boot-version>
+        <sprint-boot.version>4.2.0</sprint-boot.version>
 
     </properties>
     <dependencyManagement>
@@ -28,7 +28,7 @@
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
-                <version>${sprint-boot-version}</version>
+                <version>${sprint-boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -48,7 +48,7 @@
                 <plugin>
                     <groupId>org.springframework.boot</groupId>
                     <artifactId>spring-boot-maven-plugin</artifactId>
-                    <version>${sprint-boot-version}</version>
+                    <version>${sprint-boot.version}</version>
                     <executions>
                         <execution>
                             <goals>

@@ -1,0 +1,2 @@
+CREATE DATABASE shipmentdb;
+CREATE DATABASE ratingdb;
