@@ -1,5 +1,106 @@
 # ShipmentPlatform
-A platform where Shipments gets processed  and uses Rating service to get the rate using Kafka
+# 🚚 Shipment Platform
+
+A modular shipment management backend built using **Java 21, Spring Boot, Spring Security, and PostgreSQL**.
+
+The project focuses on building a secure and scalable shipment management system with separate services for authentication, shipment operations, and shipment rating.
+
+## 🏗️ Project Structure
+
+The application is organized as a Maven multi-module project.
+
+```text
+shipment-platform/
+├── common-events/
+├── auth-server/
+├── shipment-service/
+├── rating-service/
+└── pom.xml
+```
+
+| Module | Description |
+|---|---|
+| `common-events` | Shared event contracts and common components |
+| `auth-server` | Authentication using OAuth 2.0 and OpenID Connect |
+| `shipment-service` | Shipment and location management |
+| `rating-service` | Shipment pricing and rating calculations |
+
+## ⚙️ Technologies Used
+
+- Java 21
+- Spring Boot
+- Spring Security
+- Spring Data JPA / Hibernate
+- OAuth 2.0 / OpenID Connect
+- PostgreSQL
+- Flyway
+- Maven
+- Docker
+
+## 🚀 Implemented Features
+
+### Authentication & Security
+- Configured a dedicated authentication server.
+- Integrated OAuth 2.0 and OpenID Connect.
+- Implemented JWT bearer-token authentication for secured REST APIs.
+- Configured shipment service as a protected resource server.
+
+### Shipment Management
+- Implemented shipment management using REST APIs.
+- Designed shipment and location database entities.
+- Established origin and destination references using location IDs.
+- Implemented shipment status management using Java enums with integer identifiers.
+
+### Shipment Status Management
+
+Shipment statuses are represented using Java enums, with integer identifiers persisted in the database.
+
+| ID | Status |
+|---|---|
+| 1000 | CREATED |
+| 1100 | RATING_PENDING |
+| 1200 | RATED |
+| 1300 | RATING_FAILED |
+
+### Database Management
+- Integrated PostgreSQL for persistence.
+- Configured Flyway for database schema versioning.
+- Created database migrations for shipment and location tables.
+- Added database constraints and indexes.
+
+### Shipment Rating
+- Designed a separate rating service.
+- Worked on distance-based shipment pricing logic.
+- Separated pricing responsibilities from shipment management.
+
+## 🗄️ Database
+
+The shipment database includes:
+
+- **Shipment:** Stores shipment reference, origin, destination, weight, status, estimated price, and timestamps.
+- **Location:** Stores location information used as shipment origin and destination.
+
+Database schema changes are managed through Flyway migrations.
+
+## ▶️ Build & Run
+
+Build the complete Maven project:
+
+```bash
+mvn clean install
+```
+
+Run individual services:
+
+```bash
+mvn -pl auth-server spring-boot:run
+mvn -pl shipment-service spring-boot:run
+mvn -pl rating-service spring-boot:run
+```
+
+## 🎯 Project Objective
+
+The objective is to build a real-world shipment management backend while applying enterprise Java development practices, including modular architecture, secure API development, database design, service separation, and maintainable business logic.
 
 # ShipmentPlatform Load Testing & Resource Summary
 
