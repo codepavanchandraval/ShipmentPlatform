@@ -68,8 +68,14 @@ public class Shipment {
       this.status = ShipmentPlatformStatus.RATING_PENDING.name();
    }
    public void updateRate(BigDecimal rate) { this.rate = rate; }
-   public void markRatingCompleted() { this.status = ShipmentPlatformStatus.RATED.name(); }
-   public void markRatingFailed() { this.status = ShipmentPlatformStatus.RATING_FAILED.name();}
+   public void markRatingCompleted() {
+      this.status = ShipmentPlatformStatus.RATED.name();
+      this.updatedAt = Instant.now();
+   }
+   public void markRatingFailed() {
+      this.status = ShipmentPlatformStatus.RATING_FAILED.name();
+      this.updatedAt = Instant.now();
+   }
 
 
 }

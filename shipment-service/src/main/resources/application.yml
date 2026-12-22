@@ -26,8 +26,8 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:9090
-          jwk-set-uri: http://localhost:9090/oauth2/jwks
+          issuer-uri: http://localhost:9000
+          jwk-set-uri: http://localhost:9000/oauth2/jwks
 
   kafka:
     bootstrap-servers: localhost:9092

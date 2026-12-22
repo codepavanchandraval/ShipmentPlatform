@@ -34,7 +34,7 @@ public class ShipmentController {
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('SCOPE_shipment.read')")
-    public ResponseEntity<ShipmentResponse> get(@PathVariable UUID id) {
+    public ResponseEntity<ShipmentResponse> get(@PathVariable("id") UUID id) {
         Optional<Shipment> response = service.findById(id);
         return response.map(shipment ->
                         ResponseEntity.ok(ShipmentResponse.from(shipment)))
@@ -43,8 +43,8 @@ public class ShipmentController {
 
     @GetMapping
     @PreAuthorize("hasAuthority('SCOPE_shipment.read')")
-    public List<ShipmentResponse> list(@RequestParam(defaultValue = "0") int page,
-                                       @RequestParam(defaultValue = "20") int size) {
+    public List<ShipmentResponse> list(@RequestParam(name="page", defaultValue = "0") int page,
+                                       @RequestParam(name="size", defaultValue = "20") int size) {
         return service.list(page, size).stream().map(ShipmentResponse::from).toList();
     }
 }

@@ -4,7 +4,7 @@ CREATE TABLE shipment (
     origin varchar(100) NOT NULL,
     destination varchar(100) NOT NULL,
     weight NUMERIC(10, 2) NOT NULL,
-    rate NUMERIC(10, 2) NOT NULL,
+    rate NUMERIC(10, 2),
     status varchar(20) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ

@@ -26,7 +26,7 @@ public class OutboxPublisher {
     @Scheduled(fixedDelayString = "${app.outbox.poll.interval-ms:500}")
     @Transactional
     public void publishBatch() {
-        for(OutboxEvent e : outboxRepository.lockNextBatch(20)){
+        for(OutboxEvent e : outboxRepository.lockNextBatch(500)){
             try {
                 template.send(e.getTopic(), e.getEventKey(), e.getPayload()).get(10, TimeUnit.SECONDS);
                 e.markPublished();
